@@ -1,5 +1,5 @@
--Access to session and hibernate-
--getting session-
+# -Access to session and hibernate-
+## -getting session-
 
 `def sessionFactory`
 
@@ -7,11 +7,11 @@
 
 `RequestContextHolder.currentRequestAttributes().getSession()`
 
-**## -get hibernate datastore in session- **
+#  -get hibernate datastore in session- 
 
-**## -Get hibernatedatasource- **
+##  -Get hibernatedatasource- 
 
-https://guides.grails.org/grails-dynamic-multiple-datasources/guide/index.html  
+[hibernate datastore ex.](https://guides.grails.org/grails-dynamic-multiple-datasources/guide/index.html  )
 
     @Autowired
     HibernateDatastore hibernateDatastore
@@ -26,23 +26,25 @@ https://guides.grails.org/grails-dynamic-multiple-datasources/guide/index.html
         hibernateDatastore.getConnectionSources().addConnectionSource(databaseConfiguration.dataSourceName, databaseConfiguration.configuration) 
     }
 
--get table columns-
+## -get table columns-
 
 hibernateDatastore.getSessionFactory().getClassMetadata(GroupCompare).getProperties().sort()
 
--get data bindings/properties/class/domain table/declared fields-
+## -get data bindings/properties/class/domain table/declared fields-
 
-def mapping =  org.grails.orm.hibernate.cfg.GrailsDomainBinder.getMapping(UserGroup)
+`def mapping =  org.grails.orm.hibernate.cfg.GrailsDomainBinder.getMapping(UserGroup)`
 
-sessionFactory.getClassMetadata(Foo).tableName
+`sessionFactory.getClassMetadata(Foo).tableName`
 
-org.grails.orm.hibernate.cfg.GrailsDomainBinder.getMapping(groupCompare.class).class.declaedFields
+`org.grails.orm.hibernate.cfg.GrailsDomainBinder.getMapping(groupCompare.class).class.declaedFields`
 
--get a service-
+## -get a service-
 
-  @Autowired HibernateDatastore hibernateDatastore
+
+
+    @Autowired HibernateDatastore hibernateDatastore
     UserDataService userDataService
      
-    UserService(HibernateDatastore hibernateDatastore){
+    UserService(HibernateDatastore hibernateDatastore) {
         this.userDataService = hibernateDatastore.getService(UserDataService)
-  }
+    }
