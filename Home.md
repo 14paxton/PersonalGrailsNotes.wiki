@@ -1,33 +1,19 @@
+ 
 
-                    
-    
-                    
-    
-                    
-    
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>View Source</title>
-        <link rel="canonical" href="/wiki/pages/viewpage.action?pageId=$action.page.id" />
-        <script>
-window.WRM=window.WRM||{};window.WRM._unparsedData=window.WRM._unparsedData||{};window.WRM._unparsedErrors=window.WRM._unparsedErrors||{};
-WRM._unparsedData["com.atlassian.plugins.atlassian-plugins-webresource-plugin:context-path.context-path"]="\"/wiki\"";
-WRM._unparsedData["com.atlassian.plugins.atlassian-plugins-webresource-rest:curl.cross-origin-resources"]="false";
-if(window.WRM._dataArrived)window.WRM._dataArrived();</script>
-<link type="text/css" rel="stylesheet" href="//d2r19am4nu5qu1.cloudfront.net/talentplus.atlassian.net/wiki/s/d41d8cd98f00b204e9800998ecf8427e-CDN/-576277729/h/55316be81d55c0d2c79ceb03c4451b3c/_/download/contextbatch/css/_super/batch.css?externals=__local-default__&amp;relative-url=true" data-wrm-key="_super" data-wrm-batch-type="context" media="all">
-<link type="text/css" rel="stylesheet" href="//d2r19am4nu5qu1.cloudfront.net/talentplus.atlassian.net/wiki/s/d41d8cd98f00b204e9800998ecf8427e-CDN/-576277729/h/0a755ea35227a7421e0ea53ab68cc31b/_/download/contextbatch/css/plugin.viewsource,-_super/batch.css?externals=__local-default__&amp;relative-url=true" data-wrm-key="plugin.viewsource,-_super" data-wrm-batch-type="context" media="all">
-<link type="text/css" rel="stylesheet" href="//d2r19am4nu5qu1.cloudfront.net/talentplus.atlassian.net/wiki/s/d41d8cd98f00b204e9800998ecf8427e-CDN/-576277729/h/ef2e10548434cc5069403645d2a934b0/_/download/contextbatch/css/page,-_super/batch.css?build-number=6452&amp;externals=__local-default__&amp;relative-url=true" data-wrm-key="page,-_super" data-wrm-batch-type="context" media="all">
-<link type="text/css" rel="stylesheet" href="//d2r19am4nu5qu1.cloudfront.net/talentplus.atlassian.net/wiki/s/d41d8cd98f00b204e9800998ecf8427e-CDN/-576277729/h/ef2e10548434cc5069403645d2a934b0/_/download/contextbatch/css/page,-_super/batch.css?build-number=6452&amp;externals=__local-default__&amp;media=print&amp;relative-url=true" media="print" data-wrm-key="page,-_super" data-wrm-batch-type="context">
-<link type="text/css" rel="stylesheet" href="//d2r19am4nu5qu1.cloudfront.net/talentplus.atlassian.net/wiki/s/d41d8cd98f00b204e9800998ecf8427e-CDN/-576277729/h/739250c2f7acc71d8485e771a6ecdaa0/_/download/contextbatch/css/editor-content,-_super/batch.css?confluence.table.resizable=true&amp;externals=__local-default__&amp;relative-url=true" data-wrm-key="editor-content,-_super" data-wrm-batch-type="context" media="all">
-<!--[if lte IE 9]>
-<link type="text/css" rel="stylesheet" href="//d2r19am4nu5qu1.cloudfront.net/talentplus.atlassian.net/wiki/s/d41d8cd98f00b204e9800998ecf8427e-CDN/-576277729/h/739250c2f7acc71d8485e771a6ecdaa0/_/download/contextbatch/css/editor-content,-_super/batch.css?conditionalComment=lte+IE+9&amp;confluence.table.resizable=true&amp;externals=__local-default__&amp;relative-url=true" data-wrm-key="editor-content,-_super" data-wrm-batch-type="context" media="all">
-<![endif]-->
+Adding DB connection
 
-    </head>
+In application.yml you can add to  dataSource above environments to establish connection
 
-    <body class="mceContentBody aui-theme-default wiki-content fullsize">
-        <p>&nbsp;</p>         <p><strong><u>Adding DB connection</u></strong></p><ol><li><p>In application.yml you can add to  dataSource above environments to establish connection</p></li></ol><p><strong>dataSource</strong>:<br />    <strong>pooled</strong>: true<br />    <strong>jmxExport</strong>: true<br />    <strong>driverClassName</strong>: com.mysql.jdbc.Driver<br />    <strong>username</strong>: root<br />    <strong>password</strong>: 'computer'</p><ol><li><p>Or/and update update an  environment</p></li></ol><table class="wysiwyg-macro" data-macro-name="code" data-macro-id="3a9b6329-3ddc-45d1-908a-8334be3a02fb" data-macro-schema-version="1" style="background-image: url(https://talentplus.atlassian.net/wiki/plugins/servlet/confluence/placeholder/macro-heading?definition=e2NvZGV9&amp;locale=en_US&amp;version=2); background-repeat: no-repeat;" data-macro-body-type="PLAIN_TEXT"><tr><td class="wysiwyg-macro-body"><pre>environments:
+dataSource:
+    pooled: true
+    jmxExport: true
+    driverClassName: com.mysql.jdbc.Driver
+    username: root
+    password: 'computer'
+
+Or/and update update an  environment
+
+environments:
 
     development:
 
@@ -91,8 +77,836 @@ production:
             jdbcInterceptors: ConnectionState
 
             defaultTransactionIsolation: java.sql.Connection.TRANSACTION_READ_COMMITTED
- </pre></td></tr></table><p>a.       For dbCreate there are 4 values</p><ul><li><p><strong>create</strong> - On startup of your application, this will drop and recreate your schema. This will make sure that you will always have a clean table structure, and all your data is reset on every startup. This is ideal when you are in the early stages of the project and heavily modifying your data model. You will need to spend more time on your Bootstrap though, to create all background data that you need.</p></li><li><p><strong>create-drop</strong> - This will behave exactly like create when starting up your application, with addition that it will drop all your tables when the application is shut down properly or gracefully. I have no idea why you would need to do this. I would prefer the create method, because you still have the chance to inspect your database after stopping your application.</p></li><li><p><strong>update</strong> - This will not your schema or any of your tables, but will instead try to synch the database with your current data model. This is done by adding the missing tables or columns to your database. In my testing, this will not drop tables or columns from the database when you removed their corresponding items in the data model. It does not guarantee a clean table representation of your data model. This however is ideal when you are in the middle of development, where it is not practical to put most of your test data in the Bootstrap.</p></li><li><p><strong>validate</strong> - this will not alter your database, but will just compare your data model with the database on start up. And create warnings if necessary. This is ideal when deploying to production environment.</p></li></ul><ol><li><p>Add the mysql deps as </p></li></ol><p><code>runtime</code> in the <code>dependencies</code> of your <code>build.gradle</code>. E.g.</p><p>a.       runtime 'mysql:mysql-connector-java:5.1.36'</p><p /><p /><p><strong><u>Add Spring Security</u></strong></p><ol><li><p>For installing the Spring Security plugin we have to add a new dependency in build.gradle 1 compile 'org.grails.plugins:spring-security-core:3.2.3'</p></li></ol><ol><li><p>grails s2-quickstart app.admin.security User Role</p></li></ol><ol><li><p>plugin repo, create and modify views/login/auth.gsp for custom login</p></li></ol><p>a.       <a href="https://github.com/grails-plugins/grails-spring-security-core/blob/master/plugin/grails-app/views/login/auth.gsp" data-card-appearance="inline">https://github.com/grails-plugins/grails-spring-security-core/blob/master/plugin/grails-app/views/login/auth.gsp</a> </p><p> </p><p>plugin for spring security ui</p><p>compile 'org.grails.plugins:spring-security-ui:4.0.0.M1'</p><p>to use go to securityInfo/config</p><p> </p><p> </p><p> </p><p> </p><p> </p><p> </p><p><a href="http://grails.asia/how-to-check-if-environment-is-test-development-or-production-in-grails"><strong>How To Check If Environment is Test, Development, or Production in Grails</strong></a></p><p>Mar 05, 2014 <a href="http://grails.asia/category/snippet">Snippet</a> 1 comments</p><p>Sometimes it is very helpful to execute some code depending on which environment you are in. For example, you may want to insert test data inside Bootstrap when you run the application in development mode, but not in production mode. <br />This is simple in Grails on different sections of your application. </p><p><strong><u>Build.gradle</u></strong></p><p><br /><code>if (!project.hasProperty('grailsEnv') || project.grailsEnv.equals('prod')) {</code><br /><code>//</code><br /><code>}else{</code><br /><code>//</code><br /><code>}</code></p><p><strong><u>Bootstrap</u></strong></p><p>As discussed above, it is common practice to insert different set of data in Bootstrap depending on the environment you are currently running. This is the sample code. </p><p><code>import grails.util.Environment</code></p><p><code>class BootStrap {</code></p><p><code>    def init = { servletContext -&gt;</code></p><p><code>        if (Environment.current == Environment.DEVELOPMENT) {</code></p><p><code>            // insert Development environment specific code here</code></p><p><code>        } else</code></p><p><code>        if (Environment.current == Environment.TEST) {</code></p><p><code>            // insert Test environment specific code here</code></p><p><code>        } else</code></p><p><code>        if (Environment.current == Environment.PRODUCTION) {</code></p><p><code>            // insert Production environment specific code here</code></p><p><code>        }</code></p><p><code>    }</code></p><p><code>}</code></p><p><strong><u>Controller</u></strong></p><p>The same code can be used in Controllers </p><p><code>package asia.grails.myexample</code></p><p><code>import grails.util.Environment</code></p><p><code>class SomeController {</code></p><p><code>    def someAction() {</code></p><p><code>        if (Environment.current == Environment.DEVELOPMENT) {</code></p><p><code>            // insert Development environment specific code here</code></p><p><code>        } else</code></p><p><code>        if (Environment.current == Environment.TEST) {</code></p><p><code>            // insert Test environment specific code here</code></p><p><code>        } else</code></p><p><code>        if (Environment.current == Environment.PRODUCTION) {</code></p><p><code>            // insert Production environment specific code here</code></p><p><code>        }</code></p><p><code>        render &quot;Environment is ${Environment.current}&quot;</code></p><p><code>    }</code></p><p><code>}</code></p><p /><p><strong><u>View/GSP</u></strong></p><p>In view, we can use the if tag: </p><p><code>&lt;g:if env=&quot;development&quot;&gt;</code></p><p><code>    We are in Development Mode</code></p><p><code>&lt;/g:if&gt;</code></p><p><code>&lt;g:if env=&quot;production&quot;&gt;</code></p><p><code>    We are in Production Mode</code></p><p><code>&lt;/g:if&gt;</code></p><p><code>&lt;g:if env=&quot;test&quot;&gt;</code></p><p><code>    We are in Test Mode                                                                  </code></p><p><code>&lt;/g:if&gt;</code></p><p><a href="http://grails.asia/how-to-check-if-environment-is-test-development-or-production-in-grails" data-card-appearance="inline">http://grails.asia/how-to-check-if-environment-is-test-development-or-production-in-grails</a> </p><p> </p><p> </p><p> </p><p> </p><p><strong><u>Security Role</u></strong></p><p>·         application.groovy  [pattern: '/adminDashboard/**', access: ['ROLE_ADMIN']],</p><p>·         in controller  @Secured(['ROLE_USER', 'ROLE_ADMIN'])</p><p>·         @Secured(&quot;hasRole('ROLE_PERMISSION_ACCESS_ASSESSMENTS')&quot;)</p><p>·         <br />@Secured(&quot;(hasRole('ROLE_ORDER_SHOW') or hasRole('ROLE_RESULT_SHOW') ) and hasRole('ROLE_PERMISSION_ACCESS_ASSESSMENTS')&quot;)</p><p>·         <br />@Secured(&quot;hasAnyRole('ROLE_ORDER_SHOW', 'ROLE_RESULT_SHOW') and hasRole('ROLE_PERMISSION_ACCESS_ASSESSMENTS')&quot;)</p><p>o    </p><p>·         in controller body SpringSecurityUtils.<em>ifAllGranted</em>('ROLE_ADMIN')</p><p>o   also ifNotGranted(), ifAnyGranted()</p><p>·         in views/gsp   <strong>&lt;sec:ifLoggedIn&gt;  &lt;sec:ifNotLoggedIn&gt;</strong></p><p>·         Check user security roles</p><p>o   def user = springSecurityService?.authentication?.details</p><p>·         Check security context</p><p>o   def authentication = SecurityContextHolder.getContext().getAuthentication()</p><p>·         Checking variables in security notation in controller</p><p>o   <strong>@Secured(closure </strong>= <strong>{</strong><br /><strong>    </strong>def status = ctx.templateService.getTemplate<strong>(</strong>request.getParameter<strong>(</strong>'id'<strong>))</strong>.status.name<strong>()</strong><br /><strong>    (</strong>hasRole<strong>(</strong>&quot;ROLE_ADMIN_TP&quot;<strong>) </strong>&amp;&amp; status != 'UNPUBLISH' || 'DRAFT'<strong>)</strong><br /><strong>})</strong></p><p> </p><p> </p><p> </p><p><strong><u>Render GSP</u></strong></p><p><strong>&lt;g:javascript </strong>type=&quot;text/javascript&quot;<strong>&gt;</strong><br />$(document).ready(function(){<br />$(&quot;button.btn-primary&quot;).click(function(){<br />var city = document.getElementById('cityList').value;<br />$.ajax(<br />    {url: &quot;<strong>${</strong>g.createLink( controller:'activeUser', action:'getCurrentWeather')<strong>}</strong>&quot; ,<br />type: 'POST',<br />    data: {cityChoice: city},<br />success: function(result){<br />    console.log(&quot;here&quot;);<br />$(&quot;#curWeather&quot;).html(result);<br />}});<br />});<br />});<br /><strong>&lt;/g:javascript&gt;</strong></p><p>Ajax methods <a href="https://www.w3schools.com/jquery/ajax_ajax.asp" data-card-appearance="inline">https://www.w3schools.com/jquery/ajax_ajax.asp</a> </p><p>Render template in a div</p><p>render  template: 'currentWeather', model: [currentWeather: currentWeather]</p><p /><p><strong><u>CACHING/Memory</u></strong></p><p> </p><p><a href="http://gorm.grails.org/6.0.x/hibernate/manual/" data-card-appearance="inline">http://gorm.grails.org/6.0.x/hibernate/manual/</a> </p><p>Caching is often a good strategy, but remember that caches have expiry parameters so if left idle your app may reload from the DB again. Depending on your cache provider you'll have to tune this, eg For ehcache edit your ehcache.xml in the grails config folder and set (cache name is the same as your Domain class including package name):</p><p>&lt;cache name=&quot;Country&quot; maxElementsInMemory=&quot;1000&quot; timeToIdleSeconds=&quot;0&quot; timeToLiveSeconds=&quot;0&quot;/&gt;</p><p>You should also move the query into a service, the service is by default singleton scoped and the service method also cachable.</p><p>An alternative is to store them in application scope such as in your Bootstrap.groovy run the query and assign the results:</p><p>servletContext.countries = Country.list()</p><p>Retrieve them in the same way, eg</p><p>in a controller:</p><p>List&lt;Country&gt; countries = servletContext.countries</p><p>or gsp:</p><p>&lt;g:each var=&quot;country&quot; in=&quot;${application.countries}&quot;&gt;</p><p>   ${country}</p><p>&lt;/g:each&gt;</p><p>If you have eager fetching on then you should see no DB hits.</p><p> </p><p>You can cache queries such as dynamic finders and criteria. To do so using a dynamic finder you can pass the cacheargument:</p><p>def person = Person.findByFirstName(&quot;Fred&quot;, [cache: true])</p><p>You can also cache criteria queries:</p><p>def people = Person.withCriteria {</p><p>    like('firstName', 'Fr%')</p><p>    cache true</p><p>}</p><p> </p><p> </p><p><u>SET 2</u><sup><u>nd</u></sup><u> LEVEL CACHING</u></p><p>Install plugin in build.gradle</p><p>//caching<br />compile &quot;org.grails.plugins:cache&quot;<br />compile &quot;org.hibernate:hibernate-ehcache:5.4.4.Final&quot;</p><p> </p><p>Update cache in application.yml</p><p>hibernate:<br />    cache:<br />        queries: false<br />        use_second_level_cache: true<br />        use_query_cache: false<br />        region.factory_class: org.hibernate.cache.ehcache.EhCacheRegionFactory</p><p> </p><p> </p><p> </p><p> </p><p> </p><p><strong><u>Testing</u></strong></p><p>·       <code>@shared Sql sql = Sql.newInstance(“jdbc:h2:mem:” , “org.h2.Driver”)</code></p><p>o  Use db in memory to run tests</p><p>·       <u>Mocking service and then method call, setting dummy data for the return(put in test method)</u></p><p>o   <code>controller.openweathermapService = Mock(OpenweathermapService)</code></p><p>o  <code> controller.openweathermapService.currentWeatherByGeoID(_) &gt;&gt; currentWeather</code></p><p>·         <u>Mocking Service used in a service you are testing(put at beginning of the  test class)</u></p><p>§   <code>Closure doWithSpring() {{ -&gt;</code><br /><code>              assessmentOrderService AssessmentOrderService</code><br /><code>   }}</code></p><p><code>AssessmentOrderService assessmentOrderService</code></p><p>·         <u>Mocking Method in service you are testing</u></p><p>o   <code> [service/controller/domain].metaclass.[method] = {[arguments] -&gt; [what to return]}</code></p><p>·         <u>Mocking method in domain</u></p><p>o   <code> [service/controller/domain].metaclass.’static’.[method] = {[arguments] -&gt; [what to return]}</code></p><p><strong><u> </u></strong></p><p><strong><u> </u></strong></p><p><strong><u>Using Test Data</u></strong></p><p>·         <strong><u> </u></strong>Pluggin for using test data builder <a href="http://plugins.grails.org/plugin/longwa/build-test-data" data-card-appearance="inline">http://plugins.grails.org/plugin/longwa/build-test-data</a> </p><p>·    <code>import grails.buildtestdata.mixin.Build</code></p><p><code>@Build([Job, Tag, Type, Publisher])</code><br /><code>class StatisticsServiceSpec extends Specification implements AutowiredTest, DataTest, BuildDataTest, ServiceUnitTest&lt;StatisticsService&gt;, GrailsWebUnitTest{</code></p><p><code>    def setupSpec(){</code><br /><code>        mockDomain Job</code><br /><code>        mockDomain Tag</code><br /><code>        mockDomain Type</code><br /><code>        mockDomain Publisher</code><br /><code>    }</code><br /><code>    def setup() {</code><br /><code>    }</code></p><p><code>    def cleanup() {</code><br /><code>    }</code></p><p><code>    void &quot;get top publishers when we don't have nothing in our system&quot;() {</code><br /><code>         given: &quot;when we don't have any job published&quot;</code></p><p><code>         when: &quot;we get top publishers&quot;</code><br /><code>         def publishers = service.getTopPublishers()</code><br /><code>         then:&quot;we will see 0 publishers&quot;</code><br /><code>         publishers.size() == 0</code><br /><code>         }</code></p><p><code>    void &quot;get top publishers when we have multiple jobs published by the same publisher&quot;() {</code><br /><code>        given: &quot;when we have one 2 jobs published by the same publisher&quot;</code><br /><code>        def tag = Tag.build()</code><br /><code>        def type = Type.build()</code><br /><code>        def publisher = Publisher.build()</code><br /><code>        Job.build(publisher: publisher, type: type, tags: [tag])</code><br /><code>        Job.build(publisher: publisher, type: type, tags: [tag])</code></p><p><code>        when: &quot;we get top publishers&quot;</code><br /><code>        def publishers = service.getTopPublishers()</code><br /><code>        def pair = publishers.find { key, value -&gt; key.name.equals(</code><a href="http://publisher.name" data-card-appearance="inline">http://publisher.name</a><code> ) }</code><br /><code>        then:&quot;we will see 2 publishers&quot;</code><br /><code>        publishers.size() == 1</code><br /><code>        pair?.value == 2</code><br /><code>    }</code></p><p><code>}</code></p><p><strong><u> </u></strong></p><p><strong><u>Different ways to build</u></strong></p><table class="wysiwyg-macro" data-macro-name="code" data-macro-id="b3880820-49c6-4228-bc00-b2109307a8b2" data-macro-schema-version="1" style="background-image: url(https://talentplus.atlassian.net/wiki/plugins/servlet/confluence/placeholder/macro-heading?definition=e2NvZGV9&amp;locale=en_US&amp;version=2); background-repeat: no-repeat;" data-macro-body-type="PLAIN_TEXT"><tr><td class="wysiwyg-macro-body"><pre>               def intviewModel = TestData.build(InterviewModel)
- </pre></td></tr></table><p> </p><p>                use- implements BuildDomanTest&lt; &gt;  instead of DomainUnitTest &lt; &gt;</p><p><code>       def y = InterviewModel.build(source: Source.TBSIX)</code></p><p><code>       def z = build(InterviewModel, source: Source.TBSIX)</code></p><p><code> </code></p><p /><p /><p><strong><u>Creating Criteria</u></strong></p><p><code>static dropdownList(def getActive = false, def excludeClient = null)   {</code><br /><code>    def clientSetupList = createCriteria().list() {</code><br /><code>        resultTransformer(CriteriaSpecification.ALIAS_TO_ENTITY_MAP)</code><br /><code>        projections {</code><br /><code>            property('id', 'id')</code><br /><code>            property('clientName', 'clientName')</code><br /><code>            property('clientId', 'clientId')</code><br /><code>            property('isActive', 'isActive')</code><br /><code>        }</code><br /><code>        cache true</code><br /><code>        if (getActive) eq('isActive', true)</code><br /><code>        if (excludeClient) ne('clientName', excludeClient)</code><br /><code>        order('clientName', 'asc')</code><br /><code>    }</code></p><p><code>    return clientSetupList</code><br /><code>}</code></p><p><strong><u> </u></strong></p><p>·       <strong><u>Where using a not in and deleteAll()</u></strong></p><p><strong><u> </u></strong></p><p>· <code>  UserGroupAssessmentOrder.where {</code><br /><code>    userGroupId == ug.id</code><br /><code>    not { 'in' ('assessmentOrderId' , command.assessmentOrderIds.collect{(Long) it} )}</code><br /><code>}.deleteAll()</code></p><p><code>   def results = Person.withCriteria {</code></p><p><code>      notIn &quot;firstName&quot;, Person.where { age &lt; 18 }.firstName</code></p><p><code>   }</code></p><p><strong><u> </u></strong></p><p>·       <strong><u>Chain where query</u></strong></p><p><strong><u> </u></strong></p><p>    <code>def templateIdQuery = InterviewModel.where {</code><br /><code>        source == source</code><br /><code>        sourceId == sourceId</code><br /><code>    }.templateId</code></p><p><code>    def templateContentQuery = TemplateContent.where {</code><br /><code>        templateId == templateIdQuery</code><br /><code>        themeStringId == coreTextStringId</code><br /><code>        type == StringType.THSMY</code><br /><code>    }.contentStringId</code></p><p><code>    TextString.where {</code><br /><code>        id == templateContentQuery.find()</code><br /><code>    }.en.find()</code><br /><code>}</code></p><p><strong><u> </u></strong></p><p><strong><u> </u></strong></p><p>·       <strong><u>Using HQL(hibernate query language) in findall</u></strong></p><p><strong><u> </u></strong></p><p>o <code>  damList = UserDataAccessModel.findAll(&quot;from UserDataAccessModel as u where </code><a href="http://u.user.id" data-card-appearance="inline">http://u.user.id</a><code>  in ${idList}&quot;).collect {dam -&gt; [userId: </code><a href="http://dam.user.id" data-card-appearance="inline">http://dam.user.id</a><code> , damName: dam.dataAccessModel.name]}</code></p><p><strong><u> </u></strong></p><p>·       <strong><u>USING HQL for execute query</u></strong></p><p>o    <code>def query = &quot;&quot;&quot; </code><br /><code>    select new Map(ug.id as id, ug.name as name, ug.interviewModelId as interviewModelId, </code><br /><code>    ug.visibility as visibility, ug.lastUpdated as lastUpdated, COUNT(ugao.id) as assessmentCount )</code><br /><code>    from UserGroup ug  </code><br /><code>    LEFT JOIN UserGroupAssessmentOrder ugao ON ug.id= ugao.userGroupId </code><br /><code>    where ug.userId = :userId and ug.type = :type  </code><br /><code>    GROUP BY ug.id  </code><br /><code>    ORDER BY ug.name&quot;&quot;&quot;</code></p><p><code>def groups = UserGroup.executeQuery(query , [userId : principalUser?.id, type: UserGroupType.RESULTGROUP])</code></p><p>o   <strong><u> </u></strong></p><p>·       <strong><u>Creating criteria with a where, and using a list</u></strong></p><p>o <code>  damList = UserDataAccessModel.where { </code><a href="http://user.id" data-card-appearance="inline">http://user.id</a><code>  in idList}.collect {dam -&gt; [userId: </code><a href="http://dam.user.id" data-card-appearance="inline">http://dam.user.id</a><code> , damName: dam.dataAccessModel.name]}</code></p><p>·       <strong><u>Creating criteria with a join and row count</u></strong></p><p>o  <code>  UserGroup.createCriteria().list() {</code><br /><code>    resultTransformer(CriteriaSpecification.ALIAS_TO_ENTITY_MAP)</code><br /><code>    createAlias('groupAssessmentOrders', 'groupAssessmentOrders', JoinType.LEFT_OUTER_JOIN)</code><br /><code>    projections {</code><br /><code>        groupProperty('id', 'id')</code><br /><code>        property('name', 'name')</code><br /><code>        property('interviewModelId', 'interviewModelId')</code><br /><code>        property('visibility', 'visibility')</code><br /><code>        property('lastUpdated', 'lastUpdated')</code><br /><code>        rowCount('groupAssessmentOrders')</code><br /><code>    }</code></p><p><code>        eq('type', UserGroupType.RESULTGROUP)</code><br /><code>    eq('userId', principalUser?.id)</code></p><p><code>}</code></p><p><strong><u> </u></strong></p><p>·       <strong><u>Grails with React app</u></strong></p><p><strong><u> </u></strong></p><p>o    ./gradlew server:bootRun</p><p>o    ./gradlew client:start</p><p>o     </p><p>o    ./gradlew bootRun -parallel</p><p> </p><p>·         <strong><u>ASYNC</u></strong></p><p>·    <code>def resendRegistrationEmailAndLockUserAccount(def userList) {</code></p><p><code>         def emailsSent = []</code></p><p><code>         def emailsNotSent = []</code></p><p><code>         def nThreads = Runtime.getRuntime().availableProcessors()</code></p><p><code>         def size = (userList.size() / nThreads).intValue()</code></p><p><code>         def promises = []</code></p><p><code> </code></p><p><code>         withPool nThreads, {</code></p><p><code>             userList.collate(size).each { subList -&gt;</code></p><p><code>                 def promise = task {</code></p><p><code>                     subList.each {userInstance -&gt;</code></p><p><code>                         User.withTransaction {</code></p><p><code>                             def auth0Response = sendRegistrationEmail(userInstance)</code></p><p><code> </code></p><p><code>                             if (auth0Response.type == &quot;success&quot;)</code></p><p><code>                             {</code></p><p><code>                                 emailsSent &lt;&lt; userInstance.email</code></p><p><code>                                 userInstance.inAdminResetProcess = true</code></p><p><code>                                 userInstance.save(flush: true)</code></p><p><code>                                 userInstance.setActive(true)</code></p><p><code>                             }</code></p><p><code>                             else</code></p><p><code>                             {</code></p><p><code>                                 emailsNotSent &lt;&lt; userInstance.email</code></p><p><code>                             }</code></p><p><code>                         }</code></p><p><code>                     }</code></p><p><code>                 }</code></p><p><code>                 promises.add(promise)</code></p><p><code>             }</code></p><p><code>             waitAll(promises)</code></p><p><code>         }</code></p><p><code> </code></p><p><code>         return [&quot;emailsSent&quot; : emailsSent, &quot;emailsNotSent&quot; : emailsNotSent]</code></p><p><code>     }</code></p><p><strong><u> </u></strong></p><p><strong><u> </u></strong></p><p><strong><u>JSON to javascript</u></strong></p><p><code>var catalogsByType = null;</code><br /><code>&lt;g:applyCodec encodeAs=&quot;none&quot;&gt;</code><br /><code>    catalogsByType = ${resultCatalogs.catalogsByType as grails.converters.JSON};</code><br /><code>&lt;/g:applyCodec&gt;</code></p><p><strong><u> </u></strong></p><p><code>&lt;script&gt;</code></p><p><code>    var data = ${raw(data)};</code></p><p><code>&lt;/script&gt;</code></p><p><strong><u> </u></strong></p><p><strong><u>Using messageSorce</u></strong></p><p>·         <a href="https://docs.grails.org/4.0.1/guide/i18n.html" data-card-appearance="inline">https://docs.grails.org/4.0.1/guide/i18n.html</a> </p><p>·       <code>  messageSource.getMessage('batch.user.registration.confirmation.message', [jobId as String].toArray() , LocaleContextHolder.locale)</code></p><p><strong><u>JSON Parser EX</u></strong></p><p><code>def json = '''{</code></p><p><code>                  &quot;markings&quot;: {</code></p><p><code>                      &quot;headMarkings&quot;: &quot;Brindle&quot;,</code></p><p><code>                      &quot;leftForeMarkings&quot;: &quot;&quot;,</code></p><p><code>                      &quot;rightForeMarkings&quot;: &quot;sock&quot;,</code></p><p><code>                      &quot;leftHindMarkings&quot;: &quot;sock&quot;,</code></p><p><code>                      &quot;rightHindMarkings&quot;: &quot;&quot;,</code></p><p><code>                      &quot;otherMarkings&quot;: &quot;&quot;</code></p><p><code>                   }</code></p><p><code>                }'''</code></p><p> </p><p><code>def jsonObj = grails.converters.JSON.parse(json)</code></p><p>//This is your JSON object that should be passed in to the method</p><p><code>print jsonObj //[markings:[rightForeMarkings:sock, otherMarkings:, leftForeMarkings:, leftHindMarkings:sock, rightHindMarkings:, headMarkings:Brindle]]</code></p><p><code> </code></p><p><code>def jsonStr = jsonObj.toString()</code></p><p>//This is the string which should be persisted in db</p><p><code>assert jsonStr == '{&quot;markings&quot;:{&quot;rightForeMarkings&quot;:&quot;sock&quot;,&quot;otherMarkings&quot;:&quot;&quot;,&quot;leftForeMarkings&quot;:&quot;&quot;,&quot;leftHindMarkings&quot;:&quot;sock&quot;,&quot;rightHindMarkings&quot;:&quot;&quot;,&quot;headMarkings&quot;:&quot;Brindle&quot;}}'</code></p><p> </p><p>//Get back json obj from json str</p><p><code>def getBackJsobObj = grails.converters.JSON.parse(jsonStr)</code></p><p><code>assert getBackJsobObj.markings.leftHindMarkings == 'sock'</code></p><p> </p><p><strong><u>adding plugins in multi project build</u></strong></p><p><a href="https://github.com/14paxton/Grails4App/blob/task2-create-react-app/app-web/settings.gradle" data-card-appearance="inline">https://github.com/14paxton/Grails4App/blob/task2-create-react-app/app-web/settings.gradle</a> </p><p>·        <span style="color: rgb(54,179,126);"> <u>add to settings.gradle</u></span></p><p><code>include 'client', 'server'</code></p><p><code>rootProject.name = 'app-web'</code></p><p><code>include ':mod-domain', &quot;:mod-mobile&quot;</code></p><p><code>project(':mod-domain').projectDir = new File(settingsDir, '../mod-domain')</code></p><p><code>project(':mod-mobile').projectDir = new File(settingsDir, '../mod-mobile')</code></p><p>·       <span style="color: rgb(54,179,126);"><u>add to build.gradle</u></span></p><p><code>grails {</code></p><p><code>    plugins {</code></p><p><code>        compile project(&quot;:mod-domain&quot;)</code></p><p><code>        compile project(&quot;:mod-mobile&quot;)</code></p><p><code>    }</code></p><p><code>}</code></p><p><code> </code></p><p><code>compile project(':mod-domain')</code></p><h2><strong> Tidbit</strong></h2><p>o   Render grails tags to return in controller</p><p>§ <code> render  g.select(from: languages, optionKey: &quot;key&quot; , optionValue: &quot;value&quot;,  name: &quot;languageChoice&quot;,</code><br /><code>        class:&quot;form-control&quot;, value: assessmentLanguage)</code></p><p>o   save grails tag in variable and render on page ${yourTag.encodeAsRaw()}</p><p>§  or<code> ${raw(user.description)}</code></p><p> </p><p> </p><p>Liquibase<a href="https://grails-plugins.github.io/grails-database-migration/3.0.x/index.html" data-card-appearance="inline">https://grails-plugins.github.io/grails-database-migration/3.0.x/index.html</a> </p><p>o  <span style="color: rgb(255,86,48);"> clear liquibase checksums</span></p><p>§  grails dbm-clear-checksum</p><p>o   <span style="color: rgb(255,86,48);">clear liquibase locks</span></p><p>§  grails dbm-release-locks</p><p> </p><p>o   <span style="color: rgb(255,86,48);">ignore checksums in liquibase</span></p><p>§  validCheckSum 'any'</p><p>GRAILS TYPE Converters</p><p>            Convert and check type in controller</p><p>            <a href="http://docs.grails.org/latest/guide/theWebLayer.html#typeConverters" data-card-appearance="inline">http://docs.grails.org/latest/guide/theWebLayer.html#typeConverters</a> </p><p>param.short(...)<br />param.byte(...)<br />param.long(...)<br />param.double(...)<br />param.boolean(...)</p><p>-Set system properties</p><p>                Now we can invoke the run or bootRun tasks with Gradle:</p><table data-layout="default" class="confluenceTable"><colgroup><col style="width: 680.0px;" /></colgroup><tbody><tr><td class="confluenceTd"><p>$ gradle -Dsample.message=cool run</p></td></tr></tbody></table><p>Or we can execute the run-app command with the grails command:</p><table data-layout="default" class="confluenceTable"><colgroup><col style="width: 680.0px;" /></colgroup><tbody><tr><td class="confluenceTd"><p>grails&gt; run-app -Dsample.message=cool</p></td></tr></tbody></table><p> </p><p> </p><p>-User Domain reference , when hibernate id is already being used</p><p>·         <code>class UserGroupShare {</code></p><p><code>    Long userGroupId</code><br /><code>    Long userId</code><br /><code>    String email</code><br /><code>    String encryptedId</code><br /><code>    Boolean revoked = Boolean.FALSE</code><br /><code>    Date dateCreated</code><br /><code>    Date lastUpdated</code><br /><code>    </code><br /><code>    static belongsTo = [userGroup : UserGroup]</code></p><p><code>    static constraints = {</code><br /><code>        userGroupId unique: 'userId'</code><br /><code>        email nullable: true</code><br /><code>        encryptedId nullable: true</code><br /><code>    }</code></p><p><code>    static mapping = {</code><br /><code>        //can keep userGroupId column, and create usergroup parent reference without creating new db column</code><br /><code>        //need to use foreign Key reference to save</code><br /><code>        userGroup insertable: false</code><br /><code>        userGroup updateable: false</code><br /><code>    }</code></p><p>o    </p><p>Custom JVM args</p><p>set jvm args in build.gradle   bootRun{}</p><p>jvmArgs = [&quot;-server&quot;,</p><p>                &quot;-XX:ReservedCodeCacheSize=2g&quot;,</p><p>                &quot;-XX:NewRatio=3&quot;,</p><p>                &quot;-XX:ActiveProcessorCount=12&quot;,</p><p>                &quot;-Xss16m&quot;,</p><p>                &quot;-XX:+UseConcMarkSweepGC&quot;,</p><p>                &quot;-XX:+CMSParallelRemarkEnabled&quot;,</p><p>                &quot;-XX:ConcGCThreads=4&quot;,</p><p>                &quot;-XX:+AlwaysPreTouch&quot;,</p><p>                &quot;-XX:+TieredCompilation&quot;,</p><p>                &quot;-XX:+UseCompressedOops&quot;, &quot;-Xdebug&quot;, &quot;-Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005&quot;, &quot;-Xmx8g&quot;,</p><p>        ]</p><p>-set remote connection</p><p>           </p><img class="confluence-embedded-image image-center" width="680" loading="lazy" src="https://talentplus.atlassian.net/wiki/download/thumbnails/1267924997/Picture1.png?version=1&amp;modificationDate=1630381088551&amp;cacheVersion=1&amp;api=v2&amp;width=680" data-image-src="https://talentplus.atlassian.net/wiki/download/attachments/1267924997/Picture1.png?version=1&amp;modificationDate=1630381088551&amp;cacheVersion=1&amp;api=v2" data-height="245" data-width="468" data-unresolved-comment-count="0" data-linked-resource-id="1267630113" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Picture1.png" data-base-url="https://talentplus.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="1267924997" data-linked-resource-container-version="2" data-media-id="14f200c6-6695-4395-9978-59bfda33051a" data-media-type="file" title="Brandon Paxton > Grails Notes > Picture1.png" data-location="Brandon Paxton > Grails Notes > Picture1.png" data-image-height="327" data-image-width="624"><p>Use runapp then hit debug for remote connection</p><p>grailsw dev -Dgrails.AWS_REGION=us-west-2  -Dgrails.AWS_PROFILE=dev run-app --stacktrace -verbose</p>
-        <p>&nbsp;</p>
-    </body>
-</html>
+ 
+a.       For dbCreate there are 4 values
+
+create - On startup of your application, this will drop and recreate your schema. This will make sure that you will always have a clean table structure, and all your data is reset on every startup. This is ideal when you are in the early stages of the project and heavily modifying your data model. You will need to spend more time on your Bootstrap though, to create all background data that you need.
+
+create-drop - This will behave exactly like create when starting up your application, with addition that it will drop all your tables when the application is shut down properly or gracefully. I have no idea why you would need to do this. I would prefer the create method, because you still have the chance to inspect your database after stopping your application.
+
+update - This will not your schema or any of your tables, but will instead try to synch the database with your current data model. This is done by adding the missing tables or columns to your database. In my testing, this will not drop tables or columns from the database when you removed their corresponding items in the data model. It does not guarantee a clean table representation of your data model. This however is ideal when you are in the middle of development, where it is not practical to put most of your test data in the Bootstrap.
+
+validate - this will not alter your database, but will just compare your data model with the database on start up. And create warnings if necessary. This is ideal when deploying to production environment.
+
+Add the mysql deps as 
+
+runtime in the dependencies of your build.gradle. E.g.
+
+a.       runtime 'mysql:mysql-connector-java:5.1.36'
+
+Add Spring Security
+
+For installing the Spring Security plugin we have to add a new dependency in build.gradle 1 compile 'org.grails.plugins:spring-security-core:3.2.3'
+
+grails s2-quickstart app.admin.security User Role
+
+plugin repo, create and modify views/login/auth.gsp for custom login
+
+a.       https://github.com/grails-plugins/grails-spring-security-core/blob/master/plugin/grails-app/views/login/auth.gsp
+
+ 
+
+plugin for spring security ui
+
+compile 'org.grails.plugins:spring-security-ui:4.0.0.M1'
+
+to use go to securityInfo/config
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+How To Check If Environment is Test, Development, or Production in Grails
+
+Mar 05, 2014 Snippet 1 comments
+
+Sometimes it is very helpful to execute some code depending on which environment you are in. For example, you may want to insert test data inside Bootstrap when you run the application in development mode, but not in production mode. 
+This is simple in Grails on different sections of your application. 
+
+Build.gradle
+
+
+if (!project.hasProperty('grailsEnv') || project.grailsEnv.equals('prod')) {
+//
+}else{
+//
+}
+
+Bootstrap
+
+As discussed above, it is common practice to insert different set of data in Bootstrap depending on the environment you are currently running. This is the sample code. 
+
+import grails.util.Environment
+
+class BootStrap {
+
+    def init = { servletContext ->
+
+        if (Environment.current == Environment.DEVELOPMENT) {
+
+            // insert Development environment specific code here
+
+        } else
+
+        if (Environment.current == Environment.TEST) {
+
+            // insert Test environment specific code here
+
+        } else
+
+        if (Environment.current == Environment.PRODUCTION) {
+
+            // insert Production environment specific code here
+
+        }
+
+    }
+
+}
+
+Controller
+
+The same code can be used in Controllers 
+
+package asia.grails.myexample
+
+import grails.util.Environment
+
+class SomeController {
+
+    def someAction() {
+
+        if (Environment.current == Environment.DEVELOPMENT) {
+
+            // insert Development environment specific code here
+
+        } else
+
+        if (Environment.current == Environment.TEST) {
+
+            // insert Test environment specific code here
+
+        } else
+
+        if (Environment.current == Environment.PRODUCTION) {
+
+            // insert Production environment specific code here
+
+        }
+
+        render "Environment is ${Environment.current}"
+
+    }
+
+}
+
+View/GSP
+
+In view, we can use the if tag: 
+
+<g:if env="development">
+
+    We are in Development Mode
+
+</g:if>
+
+<g:if env="production">
+
+    We are in Production Mode
+
+</g:if>
+
+<g:if env="test">
+
+    We are in Test Mode                                                                  
+
+</g:if>
+
+http://grails.asia/how-to-check-if-environment-is-test-development-or-production-in-grails
+
+ 
+
+ 
+
+ 
+
+ 
+
+Security Role
+
+·         application.groovy  [pattern: '/adminDashboard/**', access: ['ROLE_ADMIN']],
+
+·         in controller  @Secured(['ROLE_USER', 'ROLE_ADMIN'])
+
+·         @Secured("hasRole('ROLE_PERMISSION_ACCESS_ASSESSMENTS')")
+
+·        
+@Secured("(hasRole('ROLE_ORDER_SHOW') or hasRole('ROLE_RESULT_SHOW') ) and hasRole('ROLE_PERMISSION_ACCESS_ASSESSMENTS')")
+
+·        
+@Secured("hasAnyRole('ROLE_ORDER_SHOW', 'ROLE_RESULT_SHOW') and hasRole('ROLE_PERMISSION_ACCESS_ASSESSMENTS')")
+
+o    
+
+·         in controller body SpringSecurityUtils.ifAllGranted('ROLE_ADMIN')
+
+o   also ifNotGranted(), ifAnyGranted()
+
+·         in views/gsp   <sec:ifLoggedIn>  <sec:ifNotLoggedIn>
+
+·         Check user security roles
+
+o   def user = springSecurityService?.authentication?.details
+
+·         Check security context
+
+o   def authentication = SecurityContextHolder.getContext().getAuthentication()
+
+·         Checking variables in security notation in controller
+
+o   @Secured(closure = {
+    def status = ctx.templateService.getTemplate(request.getParameter('id')).status.name()
+    (hasRole("ROLE_ADMIN_TP") && status != 'UNPUBLISH' || 'DRAFT')
+})
+
+ 
+
+ 
+
+ 
+
+Render GSP
+
+<g:javascript type="text/javascript">
+$(document).ready(function(){
+$("button.btn-primary").click(function(){
+var city = document.getElementById('cityList').value;
+$.ajax(
+    {url: "${g.createLink( controller:'activeUser', action:'getCurrentWeather')}" ,
+type: 'POST',
+    data: {cityChoice: city},
+success: function(result){
+    console.log("here");
+$("#curWeather").html(result);
+}});
+});
+});
+</g:javascript>
+
+Ajax methods https://www.w3schools.com/jquery/ajax_ajax.asp
+
+Render template in a div
+
+render  template: 'currentWeather', model: [currentWeather: currentWeather]
+
+CACHING/Memory
+
+ 
+
+http://gorm.grails.org/6.0.x/hibernate/manual/
+
+Caching is often a good strategy, but remember that caches have expiry parameters so if left idle your app may reload from the DB again. Depending on your cache provider you'll have to tune this, eg For ehcache edit your ehcache.xml in the grails config folder and set (cache name is the same as your Domain class including package name):
+
+<cache name="Country" maxElementsInMemory="1000" timeToIdleSeconds="0" timeToLiveSeconds="0"/>
+
+You should also move the query into a service, the service is by default singleton scoped and the service method also cachable.
+
+An alternative is to store them in application scope such as in your Bootstrap.groovy run the query and assign the results:
+
+servletContext.countries = Country.list()
+
+Retrieve them in the same way, eg
+
+in a controller:
+
+List<Country> countries = servletContext.countries
+
+or gsp:
+
+<g:each var="country" in="${application.countries}">
+
+   ${country}
+
+</g:each>
+
+If you have eager fetching on then you should see no DB hits.
+
+ 
+
+You can cache queries such as dynamic finders and criteria. To do so using a dynamic finder you can pass the cacheargument:
+
+def person = Person.findByFirstName("Fred", [cache: true])
+
+You can also cache criteria queries:
+
+def people = Person.withCriteria {
+
+    like('firstName', 'Fr%')
+
+    cache true
+
+}
+
+ 
+
+ 
+
+SET 2nd LEVEL CACHING
+
+Install plugin in build.gradle
+
+//caching
+compile "org.grails.plugins:cache"
+compile "org.hibernate:hibernate-ehcache:5.4.4.Final"
+
+ 
+
+Update cache in application.yml
+
+hibernate:
+    cache:
+        queries: false
+        use_second_level_cache: true
+        use_query_cache: false
+        region.factory_class: org.hibernate.cache.ehcache.EhCacheRegionFactory
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Testing
+
+·       @shared Sql sql = Sql.newInstance(“jdbc:h2:mem:” , “org.h2.Driver”)
+
+o  Use db in memory to run tests
+
+·       Mocking service and then method call, setting dummy data for the return(put in test method)
+
+o   controller.openweathermapService = Mock(OpenweathermapService)
+
+o   controller.openweathermapService.currentWeatherByGeoID(_) >> currentWeather
+
+·         Mocking Service used in a service you are testing(put at beginning of the  test class)
+
+§   Closure doWithSpring() {{ ->
+              assessmentOrderService AssessmentOrderService
+   }}
+
+AssessmentOrderService assessmentOrderService
+
+·         Mocking Method in service you are testing
+
+o    [service/controller/domain].metaclass.[method] = {[arguments] -> [what to return]}
+
+·         Mocking method in domain
+
+o    [service/controller/domain].metaclass.’static’.[method] = {[arguments] -> [what to return]}
+
+ 
+
+ 
+
+Using Test Data
+
+·          Pluggin for using test data builder http://plugins.grails.org/plugin/longwa/build-test-data
+
+·    import grails.buildtestdata.mixin.Build
+
+@Build([Job, Tag, Type, Publisher])
+class StatisticsServiceSpec extends Specification implements AutowiredTest, DataTest, BuildDataTest, ServiceUnitTest<StatisticsService>, GrailsWebUnitTest{
+
+    def setupSpec(){
+        mockDomain Job
+        mockDomain Tag
+        mockDomain Type
+        mockDomain Publisher
+    }
+    def setup() {
+    }
+
+    def cleanup() {
+    }
+
+    void "get top publishers when we don't have nothing in our system"() {
+         given: "when we don't have any job published"
+
+         when: "we get top publishers"
+         def publishers = service.getTopPublishers()
+         then:"we will see 0 publishers"
+         publishers.size() == 0
+         }
+
+    void "get top publishers when we have multiple jobs published by the same publisher"() {
+        given: "when we have one 2 jobs published by the same publisher"
+        def tag = Tag.build()
+        def type = Type.build()
+        def publisher = Publisher.build()
+        Job.build(publisher: publisher, type: type, tags: [tag])
+        Job.build(publisher: publisher, type: type, tags: [tag])
+
+        when: "we get top publishers"
+        def publishers = service.getTopPublishers()
+        def pair = publishers.find { key, value -> key.name.equals(http://publisher.name ) }
+        then:"we will see 2 publishers"
+        publishers.size() == 1
+        pair?.value == 2
+    }
+
+}
+
+ 
+
+Different ways to build
+
+               def intviewModel = TestData.build(InterviewModel)
+ 
+ 
+
+                use- implements BuildDomanTest< >  instead of DomainUnitTest < >
+
+       def y = InterviewModel.build(source: Source.TBSIX)
+
+       def z = build(InterviewModel, source: Source.TBSIX)
+
+ 
+
+Creating Criteria
+
+static dropdownList(def getActive = false, def excludeClient = null)   {
+    def clientSetupList = createCriteria().list() {
+        resultTransformer(CriteriaSpecification.ALIAS_TO_ENTITY_MAP)
+        projections {
+            property('id', 'id')
+            property('clientName', 'clientName')
+            property('clientId', 'clientId')
+            property('isActive', 'isActive')
+        }
+        cache true
+        if (getActive) eq('isActive', true)
+        if (excludeClient) ne('clientName', excludeClient)
+        order('clientName', 'asc')
+    }
+
+    return clientSetupList
+}
+
+ 
+
+·       Where using a not in and deleteAll()
+
+ 
+
+·   UserGroupAssessmentOrder.where {
+    userGroupId == ug.id
+    not { 'in' ('assessmentOrderId' , command.assessmentOrderIds.collect{(Long) it} )}
+}.deleteAll()
+
+   def results = Person.withCriteria {
+
+      notIn "firstName", Person.where { age < 18 }.firstName
+
+   }
+
+ 
+
+·       Chain where query
+
+ 
+
+    def templateIdQuery = InterviewModel.where {
+        source == source
+        sourceId == sourceId
+    }.templateId
+
+    def templateContentQuery = TemplateContent.where {
+        templateId == templateIdQuery
+        themeStringId == coreTextStringId
+        type == StringType.THSMY
+    }.contentStringId
+
+    TextString.where {
+        id == templateContentQuery.find()
+    }.en.find()
+}
+
+ 
+
+ 
+
+·       Using HQL(hibernate query language) in findall
+
+ 
+
+o   damList = UserDataAccessModel.findAll("from UserDataAccessModel as u where http://u.user.id in ${idList}").collect {dam -> [userId: http://dam.user.id , damName: dam.dataAccessModel.name]}
+
+ 
+
+·       USING HQL for execute query
+
+o    def query = """
+    select new Map(ug.id as id, ug.name as name, ug.interviewModelId as interviewModelId,
+    ug.visibility as visibility, ug.lastUpdated as lastUpdated, COUNT(ugao.id) as assessmentCount )
+    from UserGroup ug 
+    LEFT JOIN UserGroupAssessmentOrder ugao ON ug.id= ugao.userGroupId
+    where ug.userId = :userId and ug.type = :type 
+    GROUP BY ug.id 
+    ORDER BY ug.name"""
+
+def groups = UserGroup.executeQuery(query , [userId : principalUser?.id, type: UserGroupType.RESULTGROUP])
+
+o    
+
+·       Creating criteria with a where, and using a list
+
+o   damList = UserDataAccessModel.where { http://user.id in idList}.collect {dam -> [userId: http://dam.user.id , damName: dam.dataAccessModel.name]}
+
+·       Creating criteria with a join and row count
+
+o    UserGroup.createCriteria().list() {
+    resultTransformer(CriteriaSpecification.ALIAS_TO_ENTITY_MAP)
+    createAlias('groupAssessmentOrders', 'groupAssessmentOrders', JoinType.LEFT_OUTER_JOIN)
+    projections {
+        groupProperty('id', 'id')
+        property('name', 'name')
+        property('interviewModelId', 'interviewModelId')
+        property('visibility', 'visibility')
+        property('lastUpdated', 'lastUpdated')
+        rowCount('groupAssessmentOrders')
+    }
+
+        eq('type', UserGroupType.RESULTGROUP)
+    eq('userId', principalUser?.id)
+
+}
+
+ 
+
+·       Grails with React app
+
+ 
+
+o    ./gradlew server:bootRun
+
+o    ./gradlew client:start
+
+o     
+
+o    ./gradlew bootRun -parallel
+
+ 
+
+·         ASYNC
+
+·    def resendRegistrationEmailAndLockUserAccount(def userList) {
+
+        def emailsSent = []
+
+        def emailsNotSent = []
+
+        def nThreads = Runtime.getRuntime().availableProcessors()
+
+        def size = (userList.size() / nThreads).intValue()
+
+        def promises = []
+
+
+        withPool nThreads, {
+
+            userList.collate(size).each { subList ->
+
+                def promise = task {
+
+                    subList.each {userInstance ->
+
+                        User.withTransaction {
+
+                            def auth0Response = sendRegistrationEmail(userInstance)
+
+
+                            if (auth0Response.type == "success")
+
+                            {
+
+                                emailsSent << userInstance.email
+
+                                userInstance.inAdminResetProcess = true
+
+                                userInstance.save(flush: true)
+
+                                userInstance.setActive(true)
+
+                            }
+
+                            else
+
+                            {
+
+                                emailsNotSent << userInstance.email
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+                promises.add(promise)
+
+            }
+
+            waitAll(promises)
+
+        }
+
+
+        return ["emailsSent" : emailsSent, "emailsNotSent" : emailsNotSent]
+
+    }
+
+ 
+
+ 
+
+JSON to javascript
+
+var catalogsByType = null;
+<g:applyCodec encodeAs="none">
+    catalogsByType = ${resultCatalogs.catalogsByType as grails.converters.JSON};
+</g:applyCodec>
+
+ 
+
+<script>
+
+    var data = ${raw(data)};
+
+</script>
+
+ 
+
+Using messageSorce
+
+·         https://docs.grails.org/4.0.1/guide/i18n.html
+
+·         messageSource.getMessage('batch.user.registration.confirmation.message', [jobId as String].toArray() , LocaleContextHolder.locale)
+
+JSON Parser EX
+
+def json = '''{
+
+                  "markings": {
+
+                      "headMarkings": "Brindle",
+
+                      "leftForeMarkings": "",
+
+                      "rightForeMarkings": "sock",
+
+                      "leftHindMarkings": "sock",
+
+                      "rightHindMarkings": "",
+
+                      "otherMarkings": ""
+
+                   }
+
+                }'''
+
+ 
+
+def jsonObj = grails.converters.JSON.parse(json)
+
+//This is your JSON object that should be passed in to the method
+
+print jsonObj //[markings:[rightForeMarkings:sock, otherMarkings:, leftForeMarkings:, leftHindMarkings:sock, rightHindMarkings:, headMarkings:Brindle]]
+
+ 
+
+def jsonStr = jsonObj.toString()
+
+//This is the string which should be persisted in db
+
+assert jsonStr == '{"markings":{"rightForeMarkings":"sock","otherMarkings":"","leftForeMarkings":"","leftHindMarkings":"sock","rightHindMarkings":"","headMarkings":"Brindle"}}'
+
+ 
+
+//Get back json obj from json str
+
+def getBackJsobObj = grails.converters.JSON.parse(jsonStr)
+
+assert getBackJsobObj.markings.leftHindMarkings == 'sock'
+
+ 
+
+adding plugins in multi project build
+
+https://github.com/14paxton/Grails4App/blob/task2-create-react-app/app-web/settings.gradle
+
+·         add to settings.gradle
+
+include 'client', 'server'
+
+rootProject.name = 'app-web'
+
+include ':mod-domain', ":mod-mobile"
+
+project(':mod-domain').projectDir = new File(settingsDir, '../mod-domain')
+
+project(':mod-mobile').projectDir = new File(settingsDir, '../mod-mobile')
+
+·       add to build.gradle
+
+grails {
+
+    plugins {
+
+        compile project(":mod-domain")
+
+        compile project(":mod-mobile")
+
+    }
+
+}
+
+ 
+
+compile project(':mod-domain')
+
+Tidbit
+o   Render grails tags to return in controller
+
+§  render  g.select(from: languages, optionKey: "key" , optionValue: "value",  name: "languageChoice",
+        class:"form-control", value: assessmentLanguage)
+
+o   save grails tag in variable and render on page ${yourTag.encodeAsRaw()}
+
+§  or ${raw(user.description)}
+
+ 
+
+ 
+
+Liquibasehttps://grails-plugins.github.io/grails-database-migration/3.0.x/index.html
+
+o   clear liquibase checksums
+
+§  grails dbm-clear-checksum
+
+o   clear liquibase locks
+
+§  grails dbm-release-locks
+
+ 
+
+o   ignore checksums in liquibase
+
+§  validCheckSum 'any'
+
+GRAILS TYPE Converters
+
+            Convert and check type in controller
+
+            http://docs.grails.org/latest/guide/theWebLayer.html#typeConverters
+
+param.short(...)
+param.byte(...)
+param.long(...)
+param.double(...)
+param.boolean(...)
+
+-Set system properties
+
+                Now we can invoke the run or bootRun tasks with Gradle:
+
+$ gradle -Dsample.message=cool run
+
+Or we can execute the run-app command with the grails command:
+
+grails> run-app -Dsample.message=cool
+
+ 
+
+ 
+
+-User Domain reference , when hibernate id is already being used
+
+·         class UserGroupShare {
+
+    Long userGroupId
+    Long userId
+    String email
+    String encryptedId
+    Boolean revoked = Boolean.FALSE
+    Date dateCreated
+    Date lastUpdated
+   
+    static belongsTo = [userGroup : UserGroup]
+
+    static constraints = {
+        userGroupId unique: 'userId'
+        email nullable: true
+        encryptedId nullable: true
+    }
+
+    static mapping = {
+        //can keep userGroupId column, and create usergroup parent reference without creating new db column
+        //need to use foreign Key reference to save
+        userGroup insertable: false
+        userGroup updateable: false
+    }
+
+o    
+
+Custom JVM args
+
+set jvm args in build.gradle   bootRun{}
+
+jvmArgs = ["-server",
+
+                "-XX:ReservedCodeCacheSize=2g",
+
+                "-XX:NewRatio=3",
+
+                "-XX:ActiveProcessorCount=12",
+
+                "-Xss16m",
+
+                "-XX:+UseConcMarkSweepGC",
+
+                "-XX:+CMSParallelRemarkEnabled",
+
+                "-XX:ConcGCThreads=4",
+
+                "-XX:+AlwaysPreTouch",
+
+                "-XX:+TieredCompilation",
+
+                "-XX:+UseCompressedOops", "-Xdebug", "-Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005", "-Xmx8g",
+
+        ]
+
+-set remote connection
+
+           
+
+Brandon Paxton > Grails Notes > Picture1.png
+Use runapp then hit debug for remote connection
+
+grailsw dev -Dgrails.AWS_REGION=us-west-2  -Dgrails.AWS_PROFILE=dev run-app --stacktrace -verbose
+
+ 
