@@ -1,17 +1,18 @@
  
-Testing
+# Testing
 
-·       @shared Sql sql = Sql.newInstance(“jdbc:h2:mem:” , “org.h2.Driver”)
+ ###  Use db in memory to run tests
 
-o  Use db in memory to run tests
+     @shared Sql sql = Sql.newInstance(“jdbc:h2:mem:” , “org.h2.Driver”)
 
-·       Mocking service and then method call, setting dummy data for the return(put in test method)
 
-o   controller.openweathermapService = Mock(OpenweathermapService)
+### Mocking service and then method call, setting dummy data for the return(put in test method)
 
-o   controller.openweathermapService.currentWeatherByGeoID(_) >> currentWeather
+   controller.openweathermapService = Mock(OpenweathermapService)
 
-·         Mocking Service used in a service you are testing(put at beginning of the  test class)
+  controller.openweathermapService.currentWeatherByGeoID(_) >> currentWeather
+
+###  Mocking Service used in a service you are testing(put at beginning of the  test class)
 
 §   Closure doWithSpring() {{ ->
               assessmentOrderService AssessmentOrderService
@@ -19,23 +20,23 @@ o   controller.openweathermapService.currentWeatherByGeoID(_) >> currentWeather
 
 AssessmentOrderService assessmentOrderService
 
-·         Mocking Method in service you are testing
+###  Mocking Method in service you are testing
 
-o    [service/controller/domain].metaclass.[method] = {[arguments] -> [what to return]}
+   [service/controller/domain].metaclass.[method] = {[arguments] -> [what to return]}
 
-·         Mocking method in domain
+###      Mocking method in domain
 
-o    [service/controller/domain].metaclass.’static’.[method] = {[arguments] -> [what to return]}
-
- 
+   [service/controller/domain].metaclass.’static’.[method] = {[arguments] -> [what to return]}
 
  
 
-Using Test Data
+ 
 
-·          Pluggin for using test data builder http://plugins.grails.org/plugin/longwa/build-test-data
+## Using Test Data
 
-·    import grails.buildtestdata.mixin.Build
+  Pluggin for using test data builder [BuildTestData](http://plugins.grails.org/plugin/longwa/build-test-data)
+
+ import grails.buildtestdata.mixin.Build
 
 @Build([Job, Tag, Type, Publisher])
 class StatisticsServiceSpec extends Specification implements AutowiredTest, DataTest, BuildDataTest, ServiceUnitTest<StatisticsService>, GrailsWebUnitTest{
@@ -95,7 +96,7 @@ Different ways to build
 
  
 
-Creating Criteria
+# Creating Criteria
 
 static dropdownList(def getActive = false, def excludeClient = null)   {
     def clientSetupList = createCriteria().list() {
@@ -134,7 +135,7 @@ static dropdownList(def getActive = false, def excludeClient = null)   {
 
  
 
-·       Chain where query
+# Chain where query
 
  
 
@@ -160,15 +161,11 @@ static dropdownList(def getActive = false, def excludeClient = null)   {
 
 ·       Using HQL(hibernate query language) in findall
 
- 
 
-o   damList = UserDataAccessModel.findAll("from UserDataAccessModel as u where http://u.user.id in ${idList}").collect {dam -> [userId: http://dam.user.id , damName: dam.dataAccessModel.name]}
 
- 
+#  USING HQL for execute query
 
-·       USING HQL for execute query
-
-o    def query = """
+  def query = """
     select new Map(ug.id as id, ug.name as name, ug.interviewModelId as interviewModelId,
     ug.visibility as visibility, ug.lastUpdated as lastUpdated, COUNT(ugao.id) as assessmentCount )
     from UserGroup ug 
@@ -179,15 +176,11 @@ o    def query = """
 
 def groups = UserGroup.executeQuery(query , [userId : principalUser?.id, type: UserGroupType.RESULTGROUP])
 
-o    
+  
 
-·       Creating criteria with a where, and using a list
+#     Creating criteria with a join and row count
 
-o   damList = UserDataAccessModel.where { http://user.id in idList}.collect {dam -> [userId: http://dam.user.id , damName: dam.dataAccessModel.name]}
-
-·       Creating criteria with a join and row count
-
-o    UserGroup.createCriteria().list() {
+  UserGroup.createCriteria().list() {
     resultTransformer(CriteriaSpecification.ALIAS_TO_ENTITY_MAP)
     createAlias('groupAssessmentOrders', 'groupAssessmentOrders', JoinType.LEFT_OUTER_JOIN)
     projections {
@@ -206,23 +199,23 @@ o    UserGroup.createCriteria().list() {
 
  
 
-·       Grails with React app
+#  Grails with React app
 
  
 
-o    ./gradlew server:bootRun
+ ./gradlew server:bootRun
 
-o    ./gradlew client:start
+ ./gradlew client:start
 
-o     
+   
 
-o    ./gradlew bootRun -parallel
+./gradlew bootRun -parallel
 
  
 
-·         ASYNC
+#  ASYNC
 
-·    def resendRegistrationEmailAndLockUserAccount(def userList) {
+ def resendRegistrationEmailAndLockUserAccount(def userList) {
 
         def emailsSent = []
 
@@ -293,7 +286,7 @@ o    ./gradlew bootRun -parallel
 
  
 
-JSON to javascript
+# JSON to javascript
 
 var catalogsByType = null;
 <g:applyCodec encodeAs="none">
@@ -310,13 +303,14 @@ var catalogsByType = null;
 
  
 
-Using messageSorce
+# Using messageSource
 
-·         https://docs.grails.org/4.0.1/guide/i18n.html
+     [i18n Docs](https://docs.grails.org/4.0.1/guide/i18n.html)
 
-·         messageSource.getMessage('batch.user.registration.confirmation.message', [jobId as String].toArray() , LocaleContextHolder.locale)
+ messageSource.getMessage('batch.user.registration.confirmation.message', [jobId as String].toArray() , LocaleContextHolder.locale)
 
-JSON Parser EX
+
+# JSON Parser EX
 
 def json = '''{
 
@@ -364,99 +358,85 @@ assert getBackJsobObj.markings.leftHindMarkings == 'sock'
 
  
 
-adding plugins in multi project build
+# adding plugins in multi project build
 
-https://github.com/14paxton/Grails4App/blob/task2-create-react-app/app-web/settings.gradle
+[My Example](https://github.com/14paxton/Grails4App/blob/task2-create-react-app/app-web/settings.gradle)
 
-·         add to settings.gradle
+1. add to settings.gradle
 
-include 'client', 'server'
+`      include 'client', 'server'`
+      `rootProject.name = 'app-web'`
+      `include ':mod-domain', ":mod-mobile"``
+      `project(':mod-domain').projectDir = new File(settingsDir, '../mod-domain')`
+      `project(':mod-mobile').projectDir = new File(settingsDir, '../mod-mobile')`
 
-rootProject.name = 'app-web'
+2. add to build.gradle
 
-include ':mod-domain', ":mod-mobile"
-
-project(':mod-domain').projectDir = new File(settingsDir, '../mod-domain')
-
-project(':mod-mobile').projectDir = new File(settingsDir, '../mod-mobile')
-
-·       add to build.gradle
-
-grails {
-
+    grails {
     plugins {
-
         compile project(":mod-domain")
-
         compile project(":mod-mobile")
-
     }
+    }
+    compile project(':mod-domain')
 
-}
+# Tidbit
+## Render grails tags to return in controller
 
- 
-
-compile project(':mod-domain')
-
-Tidbit
-o   Render grails tags to return in controller
-
-§  render  g.select(from: languages, optionKey: "key" , optionValue: "value",  name: "languageChoice",
+        render  g.select(from: languages, optionKey: "key" , optionValue: "value",  name: "languageChoice",
         class:"form-control", value: assessmentLanguage)
 
-o   save grails tag in variable and render on page ${yourTag.encodeAsRaw()}
+## save grails tag in variable and render on page 
+    `${yourTag.encodeAsRaw()}`
 
-§  or ${raw(user.description)}
-
- 
-
- 
-
-Liquibasehttps://grails-plugins.github.io/grails-database-migration/3.0.x/index.html
-
-o   clear liquibase checksums
-
-§  grails dbm-clear-checksum
-
-o   clear liquibase locks
-
-§  grails dbm-release-locks
+ or `${raw(user.description)}`
 
  
 
-o   ignore checksums in liquibase
+ 
 
-§  validCheckSum 'any'
+# Liquibasehttps://grails-plugins.github.io/grails-database-migration/3.0.x/index.html
 
-GRAILS TYPE Converters
+## clear liquibase checksums
+
+   `grails dbm-clear-checksum`
+
+## clear liquibase locks
+
+ ` grails dbm-release-locks`
+
+ 
+
+## ignore checksums in liquibase
+
+ ` validCheckSum 'any'`
+
+# GRAILS TYPE Converters
 
             Convert and check type in controller
 
-            http://docs.grails.org/latest/guide/theWebLayer.html#typeConverters
+            [TypeCheck](http://docs.grails.org/latest/guide/theWebLayer.html#typeConverters)
 
-param.short(...)
-param.byte(...)
-param.long(...)
-param.double(...)
-param.boolean(...)
+`param.short(...)`
+`param.byte(...)`
+`param.long(...)`
+`param.double(...)`
+`param.boolean(...)`
 
--Set system properties
+# Set system properties
 
-                Now we can invoke the run or bootRun tasks with Gradle:
+## Now we can invoke the run or bootRun tasks with Gradle:
 
 $ gradle -Dsample.message=cool run
 
-Or we can execute the run-app command with the grails command:
+## Or we can execute the run-app command with the grails command:
 
 grails> run-app -Dsample.message=cool
-
  
 
- 
+# User Domain reference , when hibernate id is already being used
 
--User Domain reference , when hibernate id is already being used
-
-·         class UserGroupShare {
+ class UserGroupShare {
 
     Long userGroupId
     Long userId
@@ -481,9 +461,9 @@ grails> run-app -Dsample.message=cool
         userGroup updateable: false
     }
 
-o    
+    
 
-Custom JVM args
+# Custom JVM args
 
 set jvm args in build.gradle   bootRun{}
 
@@ -511,7 +491,7 @@ jvmArgs = ["-server",
 
         ]
 
--set remote connection
+# set remote connection
 
            
 
