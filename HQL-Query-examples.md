@@ -15,6 +15,29 @@
 
     WHERE art.author.lastName = 'Grisham'
 
+##  -HQL created using session- 
+
+               User.withSession{ uSession ->
+               def q =    uSession.createQuery($/SELECT DISTINCT new com.talentbank.core.UserMap(user.id, user.username, user.clientSetupId, 
+                              user.email, user.firstName, user.lastName, user.userMetadata, user.lastLogin, user.pictureUrl,manager.id, manager.email , 
+                              manager.firstName ,manager.lastName ,manager.userMetadata, manager.lastLogin ,manager.pictureUrl 
+                              ,manager.externalEmployeeCode)
+                          FROM $User user
+                          LEFT JOIN FETCH $UserRelationship ur on ur.user.id = user.id or ur.manager.id = user.idleft 
+                          JOIN ur.manager manager
+                          WHERE user.firstName like CONCAT('%', $searchString, '%')
+                          or user.lastName like CONCAT('%', $searchString, '%')
+                          or user.email like CONCAT('%', $searchString, '%')
+                          or  manager.firstName like CONCAT('%', $searchString, '%')
+                          or manager.lastName like CONCAT('%', $searchString, '%')           
+                         /$)
+
+                      q.maxResults = 8
+                      q.firstResult = 2
+                      q.list()
+                     }
+
+
 # -dataService abstract @Query -
 
           @Query("""from $AssessmentOrder ao where ao.id = ANY(
@@ -26,21 +49,6 @@
           )""")
           abstract List<AssessmentOrder> findUserAssessmentOrdersForAssignedGroups(GroupCompare groupCompare)
 
-          @Query("""from $AssessmentOrder ao where ao.id = ANY(
-          select distinct ugao.assessmentOrderId from $GroupCompareJoinUserGroup as j
-          join j.userGroup ug
-          join j.groupCompare gc on gc = $groupCompare
-          join $UserGroupAssessmentOrder as ugao on ug.id = ugao.userGroupId
-          )""")
-          abstract List<AssessmentOrder> findUserAssessmentOrdersForAssignedGroupsJoin(GroupCompare groupCompare)
-
-          @Query("""select distinct ao from $GroupCompareJoinUserGroup j
-          join j.userGroup ug
-          join j.groupCompare gc on gc = $groupCompare
-          join $UserGroupAssessmentOrder  ugao on ug.id = ugao.userGroupId
-          join $AssessmentOrder ao on ao.id = ugao.assessmentOrderId
-          """)
-          abstract Set<AssessmentOrder> findUserAssessmentOrderIdsForAssignedGroupsAss(GroupCompare groupCompare)
 
 # -using Groovy SQL-
 
@@ -72,4 +80,15 @@
 
                          groovySql.rows(query, 0, 15)
                          }
+
+
+## -pagination server side with PagedListHolder Object- 
+
+        def queryResults = userDataService.searchForUsersWhereNameOrEmailLike(searchString)
+        def pages = new PagedListHolder(queryResults)
+        pages.setPage(params.off) //set current page number
+        pages.setPageSize(params.max) // set the size of page
+
+
+
  
