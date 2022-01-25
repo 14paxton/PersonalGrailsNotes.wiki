@@ -30,6 +30,7 @@
 
 hibernateDatastore.getSessionFactory().getClassMetadata(GroupCompare).getProperties().sort()
 
+ctx.sessionFactory.getClassMetadata(Team).attributes.collect{it.name}
 ## -get data bindings/properties/class/domain table/declared fields-
 
 `def mapping =  org.grails.orm.hibernate.cfg.GrailsDomainBinder.getMapping(UserGroup)`
