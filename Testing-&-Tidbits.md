@@ -1,6 +1,10 @@
  
 # Testing
 
+## Config in test
+### Modify config 
+          Holders.grailsApplication.config.outlook.clientId = "GUUNAR5" 
+
  ###  Use db in memory to run tests
 
      @shared Sql sql = Sql.newInstance(“jdbc:h2:mem:” , “org.h2.Driver”)
