@@ -4,6 +4,9 @@
 ## Config in test
 ### Modify config 
           Holders.grailsApplication.config.outlook.clientId = "GUUNAR5" 
+### Get at application
+          grails.util.Holders.grailsApplication.domainClasses.find{
+              it.shortName == 'User'}
 
  ###  Use db in memory to run tests
 
