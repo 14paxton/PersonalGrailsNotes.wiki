@@ -15,7 +15,8 @@
 
     WHERE art.author.lastName = 'Grisham'
 
-##  -HQL created using session- 
+##  -HQL created using session-
+### -Full Example - [Full dynamic HQL, with QueryImpl object ](https://gist.github.com/14paxton/0ed8e82644cd661dc8c9fc0d4b8c2009) 
 
                User.withSession{ uSession ->
                def q =    uSession.createQuery($/SELECT DISTINCT new com.talentbank.core.UserMap(user.id, user.username, user.clientSetupId, 
