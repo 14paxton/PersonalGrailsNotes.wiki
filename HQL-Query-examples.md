@@ -258,5 +258,5 @@
          }
 
 ## Criteria Builder with bean transformation
-      [TransformResultToCustomBean](https://gist.github.com/14paxton/f384df3ac36befc64c894eeb28439387)
+[TransformResultToCustomBean](https://gist.github.com/14paxton/f384df3ac36befc64c894eeb28439387)
  
