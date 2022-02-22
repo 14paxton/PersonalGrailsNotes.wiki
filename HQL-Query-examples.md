@@ -108,10 +108,10 @@
         pages.setPage(params.off) //set current page number
         pages.setPageSize(params.max) // set the size of page
 
-#CriteriaBuilder
-# Creating Criteria
+# CriteriaBuilder
+## Creating Criteria
 
-static dropdownList(def getActive = false, def excludeClient = null)   {
+    static dropdownList(def getActive = false, def excludeClient = null)   {
     def clientSetupList = createCriteria().list() {
         resultTransformer(CriteriaSpecification.ALIAS_TO_ENTITY_MAP)
         projections {
@@ -124,33 +124,27 @@ static dropdownList(def getActive = false, def excludeClient = null)   {
         if (getActive) eq('isActive', true)
         if (excludeClient) ne('clientName', excludeClient)
         order('clientName', 'asc')
-    }
+      }
 
-    return clientSetupList
-}
-
- 
-
-·       Where using a not in and deleteAll()
+        return clientSetupList
+       }
 
  
 
-·   UserGroupAssessmentOrder.where {
+## Where using a not in and deleteAll()
+
+    UserGroupAssessmentOrder.where {
     userGroupId == ug.id
     not { 'in' ('assessmentOrderId' , command.assessmentOrderIds.collect{(Long) it} )}
-}.deleteAll()
+    }.deleteAll()
 
-   def results = Person.withCriteria {
+     def results = Person.withCriteria {
 
       notIn "firstName", Person.where { age < 18 }.firstName
-
-   }
-
- 
-
-# Chain where query
+      }
 
  
+## Chain where query
 
     def templateIdQuery = InterviewModel.where {
         source == source
@@ -165,13 +159,12 @@ static dropdownList(def getActive = false, def excludeClient = null)   {
 
     TextString.where {
         id == templateContentQuery.find()
-    }.en.find()
-}
+    }.en.find() }
 
  
 
  
-#     Creating criteria with a join and row count
+## Creating criteria with a join and row count
 
      UserGroup.createCriteria().list() {
      resultTransformer(CriteriaSpecification.ALIAS_TO_ENTITY_MAP)
@@ -190,7 +183,7 @@ static dropdownList(def getActive = false, def excludeClient = null)   {
 
        }
 
-# WHERE QUERY WITH DETACHED CRITERIA AND PROP PROJECTION JOINS
+## WHERE QUERY WITH DETACHED CRITERIA AND PROP PROJECTION JOINS
 
               //subquery find users with managers whose name is like the search string
              //query use list from subquery to find all users and create map to match filtered users search
@@ -264,5 +257,6 @@ static dropdownList(def getActive = false, def excludeClient = null)   {
          it[6], lastLogin: it[7], pictureUrl: it[8]] }
          }
 
-
+## Criteria Builder with bean transformation
+      <script src="https://gist.github.com/14paxton/f384df3ac36befc64c894eeb28439387.js"></script>
  
