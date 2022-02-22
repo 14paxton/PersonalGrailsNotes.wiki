@@ -43,9 +43,20 @@ ctx.sessionFactory.getClassMetadata(Team).attributes.collect{it.name}
 
 
 
-    @Autowired HibernateDatastore hibernateDatastore
-    UserDataService userDataService
+    1. @Autowired HibernateDatastore hibernateDatastore
+       UserDataService userDataService
      
-    UserService(HibernateDatastore hibernateDatastore) {
-        this.userDataService = hibernateDatastore.getService(UserDataService)
-    }
+        UserService(HibernateDatastore hibernateDatastore) {
+            this.userDataService = hibernateDatastore.getService(UserDataService)
+          }
+    
+    2. (YourService)Holders.grailsApplication.mainContext["yourService"]
+    3. applicationContext."${yourServiceName}".serviceMethod()
+    4. ctx.getBean('userGroupService')
+    5. Holders.applicationContext.getBean("myService")
+    6. ApplicationContext ctx = (ApplicationContext)ServletContextHolder.
+
+       getServletContext().getAttribute(GrailsApplicationAttributes.APPLICATION_CONTEXT)
+
+       statisticsService = (StatisticsService ) ctx.getBean("statisticsService ")
+    
