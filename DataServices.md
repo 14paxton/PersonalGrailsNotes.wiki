@@ -1,0 +1,6 @@
+## Use dynamic strings and regex for search
+ https://gist.github.com/14paxton/a5382dd3898484bf560dc29e8463409c
+
+# -dataService abstract @Query -
+ https://gist.github.com/14paxton/d63234a1eddeabeb0fa88f782a74d738
+          
