@@ -56,28 +56,16 @@
                       q.list()
                      }
 
-
-# -dataService abstract @Query -
-
-          @Query("""from $AssessmentOrder ao where ao.id = ANY(
-          select distinct ugao.assessmentOrderId from $GroupCompareJoinUserGroup as j
-          join j.userGroup ug
-          join j.groupCompare gc
-          join $UserGroupAssessmentOrder as ugao on ug.id = ugao.userGroupId
-          where gc = $groupCompare
-          )""")
-          abstract List<AssessmentOrder> findUserAssessmentOrdersForAssignedGroups(GroupCompare groupCompare)
-
-
 # -using Groovy SQL-
 
        List fetchUsersByNameOrManagerName(String searchString, params) {
         if(!params) return  null
        def (  firstNameSearch,  lastNameSearch,  rest) = searchString?.tokenize()
-     //        DataSource dataSource = Holders.grailsApplication.mainContext.getBean('dataSource')
-    //        Sql groovySql = new Sql(dataSource)
+      //        DataSource dataSource = Holders.grailsApplication.mainContext.getBean('dataSource')
+     //        Sql groovySql = new Sql(dataSource)
 
-       String query = """SELECT DISTINCT user.id, user.username, user.client_setup_id, user.email, user.first_name, user.last_name, user.user_metadata, 
+       String query = """SELECT DISTINCT user.id, user.username, user.client_setup_id, user.email, user.first_name, user.last_name, 
+       user.user_metadata, 
        user.last_login, user.picture_url,
                                    manager.first_name AS mgr_first_name, manager.last_name AS mgr_last_name
                           FROM user
@@ -87,7 +75,8 @@
                           '%${searchString}%') ||
                                       (user.first_name LIKE '%${firstNameSearch}%' && user.last_name LIKE '%${lastNameSearch}%')) 
                          UNION
-                         SELECT DISTINCT user.id, user.username, user.client_setup_id, user.email, user.first_name, user.last_name, user.user_metadata, 
+                         SELECT DISTINCT user.id, user.username, user.client_setup_id, user.email, user.first_name, user.last_name, 
+                         user.user_metadata, 
                          user.last_login, user.picture_url,
                                manager.first_name AS mgr_first_name, manager.last_name AS mgr_last_name
                          FROM user
