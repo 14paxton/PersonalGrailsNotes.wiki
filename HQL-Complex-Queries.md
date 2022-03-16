@@ -1,3 +1,31 @@
+## Intersect
+$/ 
+  `SELECT *
+   FROM LAB_TEST_SERVICES_POJO lts
+   WHERE EXISTS
+   (SELECT lsm.inttestid 
+    FROM LAB_SPECIMEN_MAPPING lsm
+    WHERE lsm.status = 1
+    AND lts.inttestid = lsm.inttestid)
+    AND EXISTS
+    (SELECT ltl.inttestid 
+    FROM LAB_TEST_LOCATION ltl
+    WHERE ltl.status = 1
+    AND lts.inttestid = ltl.inttestid)`
+/$
+
+## join same object to query against 2 lists
+`select o from Object as o 
+join o.otherObjects as otherObject 
+where 
+    otherObject in :allowedotherobjects 
+    and otherObject not in :excludedotherobjects`
+
+
+## determine length diff of a group concat
+`(CHAR_LENGTH(GROUP_CONCAT(CONCAT(user.id, manager.id))) - CHAR_LENGTH(REPLACE(GROUP_CONCAT(CONCAT(user.id, manager.id)), ',', '' )))
+`
+
 # EXAMPLE large query with teary / multi join/ and JSON extractor
 $/  
  
