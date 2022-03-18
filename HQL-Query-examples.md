@@ -246,6 +246,79 @@
          it[6], lastLogin: it[7], pictureUrl: it[8]] }
          }
 
+         def (firstNameSearch, lastNameSearch, rest) = searchString?.tokenize()
+        def stringToRegex = { string -> string ? "^${string}.*" : null }
+
+
+### EXAMPLE2
+        DetachedCriteria<UserRelationship> managerQuery = UserRelationship.where {
+            manager {
+                firstName ==~ ~/${stringToRegex(searchString)}/ ||
+                lastName ==~ ~/${stringToRegex(searchString)}/
+            } ||
+
+            manager {
+                firstName ==~ ~/${stringToRegex(firstNameSearch)}/
+                lastName ==~ ~/${stringToRegex(lastNameSearch)}/
+            }
+
+            if (filteredUsers) {
+                not { 'in'('user.id', filteredUsers.collect { (Long) it }) }
+            }
+
+        }.join('user').distinct('user.id')
+
+        DetachedCriteria<User> detachedUserQuery = User.where {
+            id in managerQuery
+
+        }.id
+
+        if (_clientSetupId) {
+            detachedUserQuery.eq('clientSetupId', _clientSetupId)
+        }
+
+        if (unassignedManagerFilter || unassignedAssessmentFilter) {
+            def userIdsWithManager = getClientUserIdsWithManagers(_clientSetupId)
+            detachedUserQuery.or {
+                if (unassignedManagerFilter) {
+                    if (userIdsWithManager) {
+                        not {
+                            'in'('id', userIdsWithManager)
+                        }
+                    }
+                }
+
+                if (unassignedAssessmentFilter) {
+                    def userIdsWithAssessment = getClientUserIdsLinkedToAssessments(_clientSetupId)
+                    if (userIdsWithAssessment) {
+                        not {
+                            'in'('id', userIdsWithAssessment)
+                        }
+                    }
+                }
+            }
+        }
+
+        User.createCriteria().list(max: params?.max, offset: params?.offset) {
+            resultTransformer(CriteriaSpecification.ALIAS_TO_ENTITY_MAP)
+            projections {
+                distinct('id', 'id')
+                property('username', 'username')
+                property('clientSetupId', 'clientSetupId')
+                property('email', 'email')
+                property('firstName', 'firstName')
+                property('lastName', 'lastName')
+                property('userMetadata', 'userMetadata')
+                property('lastLogin', 'lastLogin')
+                property('pictureUrl', 'pictureUrl')
+            }
+            'in'('id', detachedUserQuery)
+
+            order(params?.sort, params?.order)
+        }
+    }
+
+
 ## Criteria Builder with bean transformation
 [TransformResultToCustomBean](https://gist.github.com/14paxton/f384df3ac36befc64c894eeb28439387)
  
